@@ -1,0 +1,146 @@
+<svg viewBox="0 0 1500 1000" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="crow" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M2,2 L10,7 L2,12" fill="none" stroke="#66707A" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="1000" fill="#F5F6F8"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1A2226">Entity Relationship Diagram — Project &amp; Team Task Management Platform</text>
+  <text x="30" y="62" font-size="13" fill="#66707A">PostgreSQL schema managed via Prisma ORM. UUID primary keys throughout.</text>
+
+  <!-- USER -->
+  <g>
+    <rect x="60" y="120" width="260" height="230" rx="10" fill="#FFFFFF" stroke="#2C4A52" stroke-width="2"/>
+    <rect x="60" y="120" width="260" height="34" rx="10" fill="#2C4A52"/>
+    <rect x="60" y="140" width="260" height="14" fill="#2C4A52"/>
+    <text x="190" y="143" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">User</text>
+    <text x="75" y="172" font-size="12" fill="#1A2226">PK  id: uuid</text>
+    <text x="75" y="192" font-size="12" fill="#1A2226">name: string</text>
+    <text x="75" y="212" font-size="12" fill="#1A2226">email: string (unique)</text>
+    <text x="75" y="232" font-size="12" fill="#1A2226">password: string (hashed)</text>
+    <text x="75" y="252" font-size="12" fill="#1A2226">role: enum(ADMIN, PM, MEMBER)</text>
+    <text x="75" y="272" font-size="12" fill="#1A2226">isActive: boolean</text>
+    <text x="75" y="292" font-size="12" fill="#1A2226">createdAt / updatedAt: datetime</text>
+  </g>
+
+  <!-- PROJECT -->
+  <g>
+    <rect x="500" y="120" width="270" height="210" rx="10" fill="#FFFFFF" stroke="#2C4A52" stroke-width="2"/>
+    <rect x="500" y="120" width="270" height="34" rx="10" fill="#2C4A52"/>
+    <rect x="500" y="140" width="270" height="14" fill="#2C4A52"/>
+    <text x="635" y="143" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Project</text>
+    <text x="515" y="172" font-size="12" fill="#1A2226">PK  id: uuid</text>
+    <text x="515" y="192" font-size="12" fill="#1A2226">name: string</text>
+    <text x="515" y="212" font-size="12" fill="#1A2226">description: text (nullable)</text>
+    <text x="515" y="232" font-size="12" fill="#1A2226">status: enum</text>
+    <text x="515" y="252" font-size="12" fill="#1A2226">startDate / endDate: date</text>
+    <text x="515" y="272" font-size="12" fill="#1A2226">FK  managerId → User.id</text>
+    <text x="515" y="292" font-size="12" fill="#1A2226">createdAt / updatedAt: datetime</text>
+  </g>
+
+  <!-- PROJECT MEMBER -->
+  <g>
+    <rect x="500" y="400" width="270" height="150" rx="10" fill="#FFFFFF" stroke="#3D6FE0" stroke-width="2"/>
+    <rect x="500" y="400" width="270" height="34" rx="10" fill="#3D6FE0"/>
+    <rect x="500" y="420" width="270" height="14" fill="#3D6FE0"/>
+    <text x="635" y="423" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">ProjectMember</text>
+    <text x="515" y="452" font-size="12" fill="#1A2226">PK  id: uuid</text>
+    <text x="515" y="472" font-size="12" fill="#1A2226">FK  projectId → Project.id</text>
+    <text x="515" y="492" font-size="12" fill="#1A2226">FK  userId → User.id</text>
+    <text x="515" y="512" font-size="12" fill="#1A2226">addedAt: datetime</text>
+    <text x="515" y="532" font-size="11" fill="#66707A">unique(projectId, userId)</text>
+  </g>
+
+  <!-- TASK -->
+  <g>
+    <rect x="940" y="150" width="280" height="270" rx="10" fill="#FFFFFF" stroke="#E8A33D" stroke-width="2"/>
+    <rect x="940" y="150" width="280" height="34" rx="10" fill="#E8A33D"/>
+    <rect x="940" y="170" width="280" height="14" fill="#E8A33D"/>
+    <text x="1080" y="173" font-size="15" font-weight="700" fill="#1A2226" text-anchor="middle">Task</text>
+    <text x="955" y="202" font-size="12" fill="#1A2226">PK  id: uuid</text>
+    <text x="955" y="222" font-size="12" fill="#1A2226">title: string</text>
+    <text x="955" y="242" font-size="12" fill="#1A2226">description: text (nullable)</text>
+    <text x="955" y="262" font-size="12" fill="#1A2226">status: enum(TODO..DONE)</text>
+    <text x="955" y="282" font-size="12" fill="#1A2226">priority: enum(LOW..URGENT)</text>
+    <text x="955" y="302" font-size="12" fill="#1A2226">dueDate: date (nullable)</text>
+    <text x="955" y="322" font-size="12" fill="#1A2226">FK  projectId → Project.id</text>
+    <text x="955" y="342" font-size="12" fill="#1A2226">FK  assigneeId → User.id (nullable)</text>
+    <text x="955" y="362" font-size="12" fill="#1A2226">FK  creatorId → User.id</text>
+    <text x="955" y="382" font-size="12" fill="#1A2226">createdAt / updatedAt: datetime</text>
+  </g>
+
+  <!-- COMMENT -->
+  <g>
+    <rect x="1000" y="500" width="260" height="150" rx="10" fill="#FFFFFF" stroke="#3C8768" stroke-width="2"/>
+    <rect x="1000" y="500" width="260" height="34" rx="10" fill="#3C8768"/>
+    <rect x="1000" y="520" width="260" height="14" fill="#3C8768"/>
+    <text x="1130" y="523" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Comment</text>
+    <text x="1015" y="552" font-size="12" fill="#1A2226">PK  id: uuid</text>
+    <text x="1015" y="572" font-size="12" fill="#1A2226">content: text</text>
+    <text x="1015" y="592" font-size="12" fill="#1A2226">FK  taskId → Task.id</text>
+    <text x="1015" y="612" font-size="12" fill="#1A2226">FK  authorId → User.id</text>
+    <text x="1015" y="632" font-size="12" fill="#1A2226">createdAt: datetime</text>
+  </g>
+
+  <!-- ACTIVITY LOG -->
+  <g>
+    <rect x="60" y="500" width="280" height="170" rx="10" fill="#FFFFFF" stroke="#C4483C" stroke-width="2"/>
+    <rect x="60" y="500" width="280" height="34" rx="10" fill="#C4483C"/>
+    <rect x="60" y="520" width="280" height="14" fill="#C4483C"/>
+    <text x="200" y="523" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">ActivityLog</text>
+    <text x="75" y="552" font-size="12" fill="#1A2226">PK  id: uuid</text>
+    <text x="75" y="572" font-size="12" fill="#1A2226">action: string</text>
+    <text x="75" y="592" font-size="12" fill="#1A2226">details: text (nullable)</text>
+    <text x="75" y="612" font-size="12" fill="#1A2226">FK  userId → User.id</text>
+    <text x="75" y="632" font-size="12" fill="#1A2226">FK  projectId → Project.id (nullable)</text>
+    <text x="75" y="652" font-size="12" fill="#1A2226">createdAt: datetime</text>
+  </g>
+
+  <!-- Relationship lines -->
+  <!-- User -> Project (manages) -->
+  <line x1="320" y1="200" x2="500" y2="200" stroke="#66707A" stroke-width="1.5" marker-end="url(#crow)"/>
+  <text x="360" y="192" font-size="11" fill="#66707A">1 manages M</text>
+
+  <!-- User -> ProjectMember -->
+  <path d="M190,350 L190,475 L500,475" fill="none" stroke="#66707A" stroke-width="1.5" marker-end="url(#crow)"/>
+  <text x="210" y="470" font-size="11" fill="#66707A">1 has membership M</text>
+
+  <!-- Project -> ProjectMember -->
+  <line x1="635" y1="330" x2="635" y2="400" stroke="#66707A" stroke-width="1.5" marker-end="url(#crow)"/>
+  <text x="645" y="368" font-size="11" fill="#66707A">1 M</text>
+
+  <!-- Project -> Task -->
+  <line x1="770" y1="230" x2="940" y2="260" stroke="#66707A" stroke-width="1.5" marker-end="url(#crow)"/>
+  <text x="790" y="222" font-size="11" fill="#66707A">1 has M</text>
+
+  <!-- User -> Task (assignee, creator) -->
+  <path d="M320,220 L900,340" fill="none" stroke="#66707A" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#crow)"/>
+  <text x="560" y="290" font-size="11" fill="#66707A">1 assigned to / created M (2 FKs)</text>
+
+  <!-- Task -> Comment -->
+  <line x1="1130" y1="420" x2="1130" y2="500" stroke="#66707A" stroke-width="1.5" marker-end="url(#crow)"/>
+  <text x="1140" y="465" font-size="11" fill="#66707A">1 M</text>
+
+  <!-- User -> Comment -->
+  <path d="M320,300 L320,730 L1000,590" fill="none" stroke="#66707A" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#crow)"/>
+  <text x="500" y="745" font-size="11" fill="#66707A">1 writes M</text>
+
+  <!-- User -> ActivityLog -->
+  <line x1="200" y1="350" x2="200" y2="500" stroke="#66707A" stroke-width="1.5" marker-end="url(#crow)"/>
+  <text x="210" y="430" font-size="11" fill="#66707A">1 performs M</text>
+
+  <!-- Project -> ActivityLog -->
+  <path d="M500,470 L340,560" fill="none" stroke="#66707A" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#crow)"/>
+  <text x="380" y="555" font-size="11" fill="#66707A">1 M (optional)</text>
+
+  <!-- Legend -->
+  <g transform="translate(60,780)">
+    <rect x="0" y="0" width="1380" height="170" rx="10" fill="#FFFFFF" stroke="#E2E5E9"/>
+    <text x="16" y="26" font-size="13" font-weight="700" fill="#1A2226">Notes</text>
+    <text x="16" y="50" font-size="12" fill="#1A2226">• Every relationship is enforced by a Prisma foreign key with the referential action noted in schema.prisma (Cascade for dependent child rows, Restrict for User references that must not be orphaned).</text>
+    <text x="16" y="72" font-size="12" fill="#1A2226">• ProjectMember is the join table implementing the many-to-many between User (Team Members) and Project, with a unique(projectId, userId) constraint to prevent duplicate assignments.</text>
+    <text x="16" y="94" font-size="12" fill="#1A2226">• Task carries two independent foreign keys to User: assigneeId (nullable — "unassigned" state) and creatorId (required — who raised the task).</text>
+    <text x="16" y="116" font-size="12" fill="#1A2226">• ActivityLog is an append-only audit trail: every create/update/member-change action writes a row for accountability and the dashboard activity feed.</text>
+    <text x="16" y="138" font-size="12" fill="#1A2226">• Solid lines = single foreign key relationship. Dashed lines = relationship expressed through a nullable or secondary foreign key.</text>
+  </g>
+</svg>

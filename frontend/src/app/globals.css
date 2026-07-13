@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
+  --ink: #1A2226;
+  --ink-muted: #66707A;
+  --primary: #2C4A52;
+  --primary-light: #3E6873;
+  --accent: #E8A33D;
+  --border: #E2E5E9;
+  --success: #3C8768;
+  --warning: #E8A33D;
+  --danger: #C4483C;
+  --info: #3D6FE0;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Force light-themed native form controls regardless of OS/browser dark mode,
+   so typed text is never rendered white-on-white. */
+input, textarea, select {
+  color: var(--ink);
+  background-color: var(--surface);
+  color-scheme: light;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}

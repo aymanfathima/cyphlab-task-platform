@@ -1,0 +1,118 @@
+<svg viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#66707A"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="900" fill="#F5F6F8"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1A2226">System Architecture — Project &amp; Team Task Management Platform</text>
+
+  <!-- Client layer -->
+  <g>
+    <rect x="60" y="80" width="1280" height="120" rx="12" fill="#FFFFFF" stroke="#2C4A52" stroke-width="2"/>
+    <text x="80" y="106" font-size="14" font-weight="700" fill="#2C4A52">CLIENT LAYER</text>
+
+    <rect x="90" y="120" width="280" height="60" rx="8" fill="#EAF0FF" stroke="#3D6FE0"/>
+    <text x="230" y="145" font-size="13" font-weight="600" text-anchor="middle">Next.js App (React)</text>
+    <text x="230" y="163" font-size="11" fill="#66707A" text-anchor="middle">App Router · TypeScript · Tailwind CSS</text>
+
+    <rect x="400" y="120" width="280" height="60" rx="8" fill="#EAF0FF" stroke="#3D6FE0"/>
+    <text x="540" y="145" font-size="13" font-weight="600" text-anchor="middle">Role-aware UI</text>
+    <text x="540" y="163" font-size="11" fill="#66707A" text-anchor="middle">Admin / PM / Team Member views &amp; route guards</text>
+
+    <rect x="710" y="120" width="280" height="60" rx="8" fill="#EAF0FF" stroke="#3D6FE0"/>
+    <text x="850" y="145" font-size="13" font-weight="600" text-anchor="middle">Auth Context + Axios client</text>
+    <text x="850" y="163" font-size="11" fill="#66707A" text-anchor="middle">JWT stored client-side, attached to every request</text>
+
+    <rect x="1020" y="120" width="290" height="60" rx="8" fill="#EAF0FF" stroke="#3D6FE0"/>
+    <text x="1165" y="145" font-size="13" font-weight="600" text-anchor="middle">Deployed on Vercel</text>
+    <text x="1165" y="163" font-size="11" fill="#66707A" text-anchor="middle">Static + server-rendered pages, edge CDN</text>
+  </g>
+
+  <line x1="700" y1="200" x2="700" y2="250" stroke="#66707A" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="710" y="230" font-size="11" fill="#66707A">HTTPS / REST (JSON) + Bearer JWT</text>
+
+  <!-- API layer -->
+  <g>
+    <rect x="60" y="250" width="1280" height="200" rx="12" fill="#FFFFFF" stroke="#E8A33D" stroke-width="2"/>
+    <text x="80" y="276" font-size="14" font-weight="700" fill="#a86e1a">API LAYER — Node.js / Express</text>
+
+    <rect x="90" y="295" width="230" height="130" rx="8" fill="#FFF8EC" stroke="#E8A33D"/>
+    <text x="205" y="318" font-size="12" font-weight="600" text-anchor="middle">Middleware</text>
+    <text x="205" y="338" font-size="11" fill="#66707A" text-anchor="middle">helmet · cors · morgan</text>
+    <text x="205" y="356" font-size="11" fill="#66707A" text-anchor="middle">rate limiting (auth routes)</text>
+    <text x="205" y="374" font-size="11" fill="#66707A" text-anchor="middle">JWT authenticate()</text>
+    <text x="205" y="392" font-size="11" fill="#66707A" text-anchor="middle">authorize(...roles) — RBAC</text>
+    <text x="205" y="410" font-size="11" fill="#66707A" text-anchor="middle">Zod request validation</text>
+
+    <rect x="340" y="295" width="230" height="130" rx="8" fill="#FFF8EC" stroke="#E8A33D"/>
+    <text x="455" y="318" font-size="12" font-weight="600" text-anchor="middle">Routes</text>
+    <text x="455" y="338" font-size="11" fill="#66707A" text-anchor="middle">/api/auth</text>
+    <text x="455" y="356" font-size="11" fill="#66707A" text-anchor="middle">/api/users (Admin only)</text>
+    <text x="455" y="374" font-size="11" fill="#66707A" text-anchor="middle">/api/projects</text>
+    <text x="455" y="392" font-size="11" fill="#66707A" text-anchor="middle">/api/tasks</text>
+    <text x="455" y="410" font-size="11" fill="#66707A" text-anchor="middle">/api/dashboard</text>
+
+    <rect x="590" y="295" width="230" height="130" rx="8" fill="#FFF8EC" stroke="#E8A33D"/>
+    <text x="705" y="318" font-size="12" font-weight="600" text-anchor="middle">Controllers</text>
+    <text x="705" y="338" font-size="11" fill="#66707A" text-anchor="middle">Role-scoped queries</text>
+    <text x="705" y="356" font-size="11" fill="#66707A" text-anchor="middle">(Admin sees all; PM sees managed</text>
+    <text x="705" y="374" font-size="11" fill="#66707A" text-anchor="middle">projects; Member sees own tasks)</text>
+    <text x="705" y="392" font-size="11" fill="#66707A" text-anchor="middle">Business rules + activity logging</text>
+
+    <rect x="840" y="295" width="230" height="130" rx="8" fill="#FFF8EC" stroke="#E8A33D"/>
+    <text x="955" y="318" font-size="12" font-weight="600" text-anchor="middle">Auth</text>
+    <text x="955" y="338" font-size="11" fill="#66707A" text-anchor="middle">bcrypt password hashing</text>
+    <text x="955" y="356" font-size="11" fill="#66707A" text-anchor="middle">JWT sign / verify</text>
+    <text x="955" y="374" font-size="11" fill="#66707A" text-anchor="middle">Central error handler</text>
+    <text x="955" y="392" font-size="11" fill="#66707A" text-anchor="middle">(ApiError + Prisma error mapping)</text>
+
+    <rect x="1090" y="295" width="220" height="130" rx="8" fill="#FFF8EC" stroke="#E8A33D"/>
+    <text x="1200" y="318" font-size="12" font-weight="600" text-anchor="middle">Deployed on</text>
+    <text x="1200" y="338" font-size="11" fill="#66707A" text-anchor="middle">Render / Railway</text>
+    <text x="1200" y="356" font-size="11" fill="#66707A" text-anchor="middle">(containerized Node process)</text>
+  </g>
+
+  <line x1="700" y1="450" x2="700" y2="500" stroke="#66707A" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="710" y="480" font-size="11" fill="#66707A">Prisma Client (typed SQL queries)</text>
+
+  <!-- Data layer -->
+  <g>
+    <rect x="60" y="500" width="1280" height="140" rx="12" fill="#FFFFFF" stroke="#3C8768" stroke-width="2"/>
+    <text x="80" y="526" font-size="14" font-weight="700" fill="#3C8768">DATA LAYER</text>
+
+    <rect x="90" y="545" width="320" height="75" rx="8" fill="#EEF7F1" stroke="#3C8768"/>
+    <text x="250" y="570" font-size="13" font-weight="600" text-anchor="middle">Prisma ORM</text>
+    <text x="250" y="590" font-size="11" fill="#66707A" text-anchor="middle">schema.prisma · type-safe migrations</text>
+
+    <rect x="440" y="545" width="320" height="75" rx="8" fill="#EEF7F1" stroke="#3C8768"/>
+    <text x="600" y="570" font-size="13" font-weight="600" text-anchor="middle">PostgreSQL</text>
+    <text x="600" y="590" font-size="11" fill="#66707A" text-anchor="middle">Users · Projects · ProjectMembers</text>
+    <text x="600" y="605" font-size="11" fill="#66707A" text-anchor="middle">Tasks · Comments · ActivityLogs</text>
+
+    <rect x="790" y="545" width="320" height="75" rx="8" fill="#EEF7F1" stroke="#3C8768"/>
+    <text x="950" y="570" font-size="13" font-weight="600" text-anchor="middle">Managed database host</text>
+    <text x="950" y="590" font-size="11" fill="#66707A" text-anchor="middle">Neon / Supabase / Railway Postgres</text>
+  </g>
+
+  <!-- CI/CD -->
+  <g>
+    <rect x="60" y="680" width="620" height="170" rx="12" fill="#FFFFFF" stroke="#3D6FE0" stroke-width="2"/>
+    <text x="80" y="706" font-size="14" font-weight="700" fill="#3D6FE0">CI/CD — GitHub Actions</text>
+    <text x="80" y="732" font-size="12" fill="#1A2226">1. Push / PR to main triggers workflow</text>
+    <text x="80" y="754" font-size="12" fill="#1A2226">2. Backend: install → prisma generate → lint → migrate → test</text>
+    <text x="80" y="776" font-size="12" fill="#1A2226">3. Frontend: install → lint → type-check → build</text>
+    <text x="80" y="798" font-size="12" fill="#1A2226">4. Green build required before merge; Vercel/Render auto-deploy on main</text>
+    <text x="80" y="820" font-size="12" fill="#1A2226">5. Ephemeral Postgres service container used for backend test run</text>
+  </g>
+
+  <g>
+    <rect x="720" y="680" width="620" height="170" rx="12" fill="#FFFFFF" stroke="#C4483C" stroke-width="2"/>
+    <text x="740" y="706" font-size="14" font-weight="700" fill="#C4483C">Security &amp; Cross-Cutting Concerns</text>
+    <text x="740" y="732" font-size="12" fill="#1A2226">• JWT-based stateless authentication, bcrypt-hashed passwords</text>
+    <text x="740" y="754" font-size="12" fill="#1A2226">• Role-based access control enforced at middleware + query level</text>
+    <text x="740" y="776" font-size="12" fill="#1A2226">• Helmet security headers, CORS allow-list, request rate limiting</text>
+    <text x="740" y="798" font-size="12" fill="#1A2226">• Zod schema validation on every mutating request</text>
+    <text x="740" y="820" font-size="12" fill="#1A2226">• Centralized error handling with consistent JSON error shape</text>
+  </g>
+</svg>
